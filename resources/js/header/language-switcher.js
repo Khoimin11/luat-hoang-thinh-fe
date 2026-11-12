@@ -1,3 +1,5 @@
+import { dismissOnOutsideClick } from './outside-dismiss';
+
 export function initLanguageSwitcher(switcher) {
   const buttons = [...switcher.querySelectorAll('.language-option')];
   const trigger = switcher.querySelector('.language-trigger');
@@ -32,8 +34,11 @@ export function initLanguageSwitcher(switcher) {
     if (mobile.matches) trigger.focus({ preventScroll: true });
   });
 
-  document.addEventListener('click', (event) => {
-    if (!switcher.contains(event.target)) close();
+  dismissOnOutsideClick({
+    isOpen: () => mobile.matches && switcher.classList.contains('is-open'),
+    contains: (target) => switcher.contains(target)
+      || Boolean(target.closest('[data-menu-toggle], [data-search-toggle]')),
+    close,
   });
   switcher.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {

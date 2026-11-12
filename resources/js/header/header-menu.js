@@ -1,3 +1,5 @@
+import { dismissOnOutsideClick } from './outside-dismiss';
+
 export function initHeaderMenu(header) {
   const navigation = header.querySelector('.header-navigation');
   const menuToggle = header.querySelector('[data-menu-toggle]');
@@ -39,6 +41,7 @@ export function initHeaderMenu(header) {
   }, { passive: true });
   mobile.addEventListener('change', showHeader);
   header.addEventListener('focusin', showHeader);
+  header.addEventListener('header:search-close', showHeader);
   document.addEventListener('turbo:load', showHeader);
 
   // Panel cuộn trong phần màn hình còn lại bên dưới hàng logo.
@@ -89,6 +92,15 @@ export function initHeaderMenu(header) {
     if (event.detail !== 'menu') setNavigation(false);
   });
   backdrop.addEventListener('click', () => setNavigation(false));
+  dismissOnOutsideClick({
+    isOpen: () => !desktop.matches && navigation.classList.contains('is-open'),
+    contains: (target) => navigation.contains(target) || menuToggle.contains(target)
+      || Boolean(target.closest('[data-search-toggle], .language-trigger, .language-option')),
+    close: () => {
+      setNavigation(false);
+      showHeader();
+    },
+  });
   document.addEventListener('turbo:before-render', () => setNavigation(false));
 
   dropdowns.forEach((dropdown) => {
@@ -158,7 +170,7 @@ export function initHeaderMenu(header) {
     if (desktop.matches) dropdowns.forEach((dropdown) => {
       if (!dropdown.element.contains(event.target)) setDropdown(dropdown, false);
     });
-    if (!header.contains(event.target)) setNavigation(false);
+    if (desktop.matches && !header.contains(event.target)) setNavigation(false);
   });
   header.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;

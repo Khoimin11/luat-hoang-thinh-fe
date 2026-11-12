@@ -32,7 +32,7 @@
                     </span>
                 </a>
                 <button class="header-search" type="button" data-search-toggle aria-label="Mở tìm kiếm" aria-expanded="false" aria-controls="header-search-form">
-                    <svg class="search-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+                    <svg class="search-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m17 17 4 4"/></svg>
                 </button>
                 <div class="header-languages" data-language-switcher data-language="vi" role="group" aria-label="Chọn ngôn ngữ">
                     <button class="language-trigger" type="button" aria-expanded="false" aria-controls="language-options" aria-label="Chọn ngôn ngữ">
@@ -49,7 +49,7 @@
                     </div>
                 </div>
                 <button class="menu-toggle" type="button" data-menu-toggle aria-controls="main-navigation" aria-expanded="false" aria-label="Mở hoặc đóng menu">
-                    <svg class="menu-icon-open" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="4" width="16" height="2" rx="1"/><rect x="2" y="9" width="16" height="2" rx="1"/><rect x="2" y="14" width="16" height="2" rx="1"/></svg>
+                    <svg class="menu-icon-open" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="2" rx="1"/><rect x="3" y="11" width="18" height="2" rx="1"/><rect x="3" y="17" width="18" height="2" rx="1"/></svg>
                 </button>
             </div>
         </div>

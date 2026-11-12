@@ -1,12 +1,12 @@
 import '@hotwired/turbo';
 import { validateLienHe } from './lienhe-validation';
 import { initTeamSlider } from './team-slider';
-import { initHeaderMenu } from './header-menu';
+import { initHeaderMenu } from './header/header-menu';
 import { initHomeSlider } from './home-slider';
 import { initValuePropsCarousel } from './value-props-carousel';
 import { initArticleToc } from './article-table-contents';
-import { initLanguageSwitcher } from './language-switcher';
-import { initHeaderSearch } from './header-search';
+import { initLanguageSwitcher } from './header/language-switcher';
+import { initHeaderSearch } from './header/header-search';
 
 document.querySelectorAll('.site-header').forEach(initHeaderMenu);
 document.querySelectorAll('.site-header').forEach(initHeaderSearch);
