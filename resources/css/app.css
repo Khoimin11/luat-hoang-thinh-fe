@@ -759,7 +759,7 @@
     }
 
     /* Footer */
-    .site-footer { @apply w-full bg-[#07172d] text-white; display: flow-root; background-image: var(--footer-background, none); background-size: cover; background-position: center; }
+    .site-footer { @apply w-full bg-[#07172d] text-white; display: flow-root; box-shadow: inset 0 1px 0 #07172d; background-image: var(--footer-background, none); background-size: cover; background-position: center; }
 
     .footer-main, .footer-bottom { padding-inline: max(20px, calc((100% - 1280px) / 2)); }
 
