@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Composers;
+
+use App\Models\PostCategory;
+use App\Models\PracticeAreaGroup;
+use Illuminate\View\View;
+
+class HeaderComposer
+{
+    public function compose(View $view): void
+    {
+        $menuGroups = PracticeAreaGroup::where('is_active', true)
+            ->whereHas('areas', fn ($query) => $query->where('is_active', true))
+            ->with(['areas' => fn ($query) => $query->where('is_active', true)->orderBy('sort_order')->orderBy('id')])
+            ->orderBy('sort_order')->orderBy('id')->get();
+
+        $menuCategories = PostCategory::where('is_active', true)
+            ->orderBy('sort_order')->orderBy('id')->get();
+
+        $view->with(compact('menuGroups', 'menuCategories'));
+    }
+}

@@ -4,8 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PracticeAreaController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\HomeController;
 
-Route::view('/', 'pages.home')->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::view('/gioi-thieu', 'pages.about')->name('about');
 

@@ -63,7 +63,7 @@
       </div>
       <div class="home-practice-layout">
         <div class="home-practice-grid">
-          @foreach ($practiceAreas as $area)
+          @forelse ($practiceAreas as $area)
             <x-cards.practice-area-card
               :href="route('practice-areas.show', $area->slug)"
               :image="asset($area->image)"
@@ -71,7 +71,9 @@
               :title="$area->home_title ?? $area->name"
               :description="$area->description"
             />
-          @endforeach
+          @empty
+            <p>Thông tin lĩnh vực đang được cập nhật.</p>
+          @endforelse
           <x-buttons.view-more-button class="cards-view-more" :href="route('practice-areas')" />
         </div>
         <aside class="home-practice-reasons" aria-labelledby="home-practice-reasons-title" style="--practice-background: url('{{ asset('assets/images/home-practice-reason-bg-img.png') }}')">
@@ -104,19 +106,17 @@
         <x-buttons.view-more-button :href="route('news')" />
       </div>
       <div class="home-news-grid">
-        @foreach ([
-          ['Image-3.png', 'Những điểm mới của Luật Đất đai 2024 có hiệu lực từ 01/08/2024', 'Tổng hợp các quy định mới quan trọng doanh nghiệp và người dân cần lưu ý.'],
-          ['Image.png', 'Thủ tục thành lập doanh nghiệp mới nhất năm 2024', 'Hướng dẫn chi tiết hồ sơ, quy trình và những lưu ý quan trọng để tránh sai sót.'],
-          ['Image-1.png', 'Tư vấn ly hôn đơn phương: Quy trình, hồ sơ và chi phí chi tiết', 'Cập nhật quy định mới nhất giúp bạn giải quyết nhanh chóng, tối ưu hóa quyền lợi.'],
-          ['Image-2.png', 'Doanh nghiệp cần lưu ý gì khi thay đổi người đại diện pháp luật?', 'Những quy định quan trọng về thủ tục cần thực hiện đúng theo quy định hiện hành.'],
-        ] as [$image, $title, $description])
+        @forelse ($featuredPosts as $post)
           <x-cards.blog-card
-            :image="asset('assets/images/'.$image)"
-            :title="$title"
-            :description="$description"
-            date="2026-07-26"
+            :image="$post->image ? asset($post->image) : asset('assets/images/Image-3.png')"
+            :image-alt="$post->image_alt ?? $post->title"
+            :title="$post->title"
+            :description="$post->excerpt"
+            :date="$post->published_at"
           />
-        @endforeach
+        @empty
+          <p>Bài viết đang được cập nhật.</p>
+        @endforelse
         <x-buttons.view-more-button class="cards-view-more" :href="route('news')" />
       </div>
     </div>
