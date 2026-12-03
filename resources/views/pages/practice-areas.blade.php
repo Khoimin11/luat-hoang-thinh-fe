@@ -16,11 +16,11 @@
     <div class="practice-areas-grid">
       @foreach ($practiceAreas as $area)
         <x-cards.practice-area-card
-          :href="route('practice-areas.show', $area['slug'])"
-          :image="asset('assets/images/'.$area['image'])"
-          :icon="asset('assets/icons/'.$area['icon'])"
-          :title="$area['title']"
-          :description="$area['description']"
+          :href="route('practice-areas.show', $area->slug)"
+          :image="asset($area->image)"
+          :icon="$area->icon ? asset($area->icon) : null"
+          :title="$area->name"
+          :description="$area->description"
         />
       @endforeach
     </div>

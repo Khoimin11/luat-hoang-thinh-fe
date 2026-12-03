@@ -2,16 +2,35 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
+use App\Models\PostCategory;
+use App\Models\PracticeArea;
+use App\Models\PracticeAreaGroup;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
-        $areas = json_decode(file_get_contents(resource_path('data/practice-areas.json')), true, 512, JSON_THROW_ON_ERROR);
-        View::share('practiceAreas', collect($areas));
-        $categories = json_decode(file_get_contents(resource_path('data/news-categories.json')), true, 512, JSON_THROW_ON_ERROR);
-        View::share('newsCategories', collect($categories));
+        View::composer('pages.*', function ($view) {
+            $practiceAreas = PracticeArea::where('is_active', true)
+                ->whereHas('group', fn ($query) => $query->where('is_active', true))
+                ->orderBy('sort_order')->orderBy('id')->get();
+            $newsCategories = PostCategory::where('is_active', true)
+                ->orderBy('sort_order')->orderBy('id')->get();
+
+            $view->with(compact('practiceAreas', 'newsCategories'));
+        });
+
+        View::composer('partials.header', function ($view) {
+            $menuGroups = PracticeAreaGroup::where('is_active', true)
+                ->whereHas('areas', fn ($query) => $query->where('is_active', true))
+                ->with(['areas' => fn ($query) => $query->where('is_active', true)->orderBy('sort_order')->orderBy('id')])
+                ->orderBy('sort_order')->orderBy('id')->get();
+            $menuCategories = PostCategory::where('is_active', true)
+                ->orderBy('sort_order')->orderBy('id')->get();
+
+            $view->with(compact('menuGroups', 'menuCategories'));
+        });
     }
 }

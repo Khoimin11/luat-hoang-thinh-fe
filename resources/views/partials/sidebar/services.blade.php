@@ -4,7 +4,7 @@
   <ul class="sidebar-services">
     @foreach ($practiceAreas as $service)
       <li>
-        <a href="{{ route('practice-areas.show', $service['slug']) }}" @if(request()->is('linh-vuc-hoat-dong/'.$service['slug'])) aria-current="page" @endif><span aria-hidden="true">›</span> {{ $service['title'] }}</a>
+        <a href="{{ route('practice-areas.show', $service->slug) }}" @if(request()->is('linh-vuc-hoat-dong/'.$service->slug)) aria-current="page" @endif><span aria-hidden="true">›</span> {{ $service->name }}</a>
       </li>
     @endforeach
   </ul>

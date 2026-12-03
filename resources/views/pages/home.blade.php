@@ -65,11 +65,11 @@
         <div class="home-practice-grid">
           @foreach ($practiceAreas as $area)
             <x-cards.practice-area-card
-              :href="route('practice-areas.show', $area['slug'])"
-              :image="asset('assets/images/'.$area['image'])"
-              :icon="asset('assets/icons/'.$area['icon'])"
-              :title="$area['home_title'] ?? $area['title']"
-              :description="$area['description']"
+              :href="route('practice-areas.show', $area->slug)"
+              :image="asset($area->image)"
+              :icon="$area->icon ? asset($area->icon) : null"
+              :title="$area->home_title ?? $area->name"
+              :description="$area->description"
             />
           @endforeach
           <x-buttons.view-more-button class="cards-view-more" :href="route('practice-areas')" />
