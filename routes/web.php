@@ -5,6 +5,7 @@ use App\Http\Controllers\PracticeAreaController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\TeamController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -20,6 +21,6 @@ Route::get('/tin-tuc-va-kien-thuc-phap-luat/{slug}', [NewsController::class, 'sh
 Route::get('/bai-viet/{slug}', [ArticleController::class, 'show'])->name('article-detail');
 Route::redirect('/bai-viet-chi-tiet', '/tin-tuc-va-kien-thuc-phap-luat');
 
-Route::view('/doi-ngu-luat-su', 'pages.team')->name('team');
+Route::get('/doi-ngu-luat-su', [TeamController::class, 'index'])->name('team');
 
 Route::view('/lien-he', 'pages.contact')->name('contact');
