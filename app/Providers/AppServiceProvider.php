@@ -12,7 +12,7 @@ class AppServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
-        View::composer(['pages.practice-areas', 'pages.practice-area-detail', 'pages.news', 'pages.article-detail'], function ($view) {
+        View::composer('pages.article-detail', function ($view) {
             $practiceAreas = PracticeArea::where('is_active', true)
                 ->whereHas('group', fn ($query) => $query->where('is_active', true))
                 ->orderBy('sort_order')->orderBy('id')->get();

@@ -2,20 +2,37 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Post;
+use App\Models\PracticeArea;
 use Illuminate\View\View;
 
 class PracticeAreaController extends Controller
 {
+    public function index(): View
+    {
+        $practiceAreas = PracticeArea::where('is_active', true)
+            ->whereHas('group', fn ($query) => $query->where('is_active', true))
+            ->orderBy('sort_order')->orderBy('id')->get();
+
+        return view('pages.practice-areas', compact('practiceAreas'));
+    }
+
     public function show(string $slug): View
     {
-        $areas = json_decode(file_get_contents(resource_path('data/practice-areas.json')), true, 512, JSON_THROW_ON_ERROR);
-        $area = collect($areas)->firstWhere('slug', $slug);
-        abort_unless($area, 404);
+        $practiceAreas = PracticeArea::where('is_active', true)
+            ->whereHas('group', fn ($query) => $query->where('is_active', true))
+            ->orderBy('sort_order')->orderBy('id')->get();
 
-        // Mockup: các lĩnh vực dùng chung bộ bài viết và ảnh của trang đất đai.
-        $posts = json_decode(file_get_contents(resource_path('data/land-posts.json')), true, 512, JSON_THROW_ON_ERROR);
-        $latestPosts = array_map(fn ($index) => $posts[$index], [0, 1, 3, 9, 4]);
+        $area = PracticeArea::where('slug', $slug)->where('is_active', true)
+            ->whereHas('group', fn ($query) => $query->where('is_active', true))
+            ->firstOrFail();
 
-        return view('pages.practice-area-detail', compact('area', 'posts', 'latestPosts'));
+        $posts = $area->posts()->published()
+            ->latest('published_at')->orderByDesc('posts.id')->paginate(12);
+
+        $latestPosts = Post::published()
+            ->latest('published_at')->orderByDesc('id')->take(5)->get();
+
+        return view('pages.practice-area-detail', compact('area', 'posts', 'latestPosts', 'practiceAreas'));
     }
 }

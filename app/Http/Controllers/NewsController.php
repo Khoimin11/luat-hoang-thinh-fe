@@ -2,25 +2,33 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Post;
+use App\Models\PostCategory;
 use Illuminate\View\View;
 
 class NewsController extends Controller
 {
     public function show(?string $slug = null): View
     {
-        $categories = json_decode(file_get_contents(resource_path('data/news-categories.json')), true, 512, JSON_THROW_ON_ERROR);
-        $category = $slug ? collect($categories)->firstWhere('slug', $slug) : null;
-        abort_if($slug && !$category, 404);
+        $newsCategories = PostCategory::where('is_active', true)
+            ->orderBy('sort_order')->orderBy('id')->get();
+        $category = $slug
+            ? PostCategory::where('is_active', true)->where('slug', $slug)->firstOrFail()
+            : null;
 
-        $posts = json_decode(file_get_contents(resource_path('data/news-posts.json')), true, 512, JSON_THROW_ON_ERROR);
-        $landPosts = json_decode(file_get_contents(resource_path('data/land-posts.json')), true, 512, JSON_THROW_ON_ERROR);
-        $latestPosts = array_map(fn ($index) => $landPosts[$index], [0, 1, 3, 9, 4]);
+        $posts = Post::published()
+            ->when($category, fn ($query) => $query->where('post_category_id', $category->id))
+            ->latest('published_at')->orderByDesc('id')->paginate(12);
+        $latestPosts = Post::published()
+            ->latest('published_at')->orderByDesc('id')->take(5)->get();
         $breadcrumbs = [
             ['label' => 'Trang chủ', 'url' => route('home')],
             ['label' => 'Kiến thức pháp lý', 'url' => $category ? route('news') : null],
         ];
-        if ($category) $breadcrumbs[] = ['label' => $category['title']];
+        if ($category) {
+            $breadcrumbs[] = ['label' => $category->name];
+        }
 
-        return view('pages.news', compact('category', 'posts', 'latestPosts', 'breadcrumbs'));
+        return view('pages.news', compact('category', 'posts', 'latestPosts', 'breadcrumbs', 'newsCategories'));
     }
 }

@@ -1,17 +1,17 @@
 @extends('layouts.app')
 
-@section('title', $area['label'])
+@section('title', $area->menu_label ?: $area->name)
 
 @section('content')
   {{-- Section: Hero --}}
   <x-heroes.hero-page-1
-    :title="$area['hero_title'] ?? $area['title']"
+    :title="$area->hero_title ?: $area->name"
     heading-id="practice-area-title"
-    :image="asset('assets/images/hero-img-practice-area-detail.png')"
+    :image="asset($area->hero_image ?: 'assets/images/hero-img-practice-area-detail.png')"
     :breadcrumbs="[
       ['label' => 'Trang chủ', 'url' => route('home')],
       ['label' => 'Lĩnh vực hoạt động', 'url' => route('practice-areas')],
-      ['label' => $area['label']],
+      ['label' => $area->menu_label ?: $area->name],
     ]"
   />
 
@@ -21,20 +21,25 @@
     <div class="practice-detail-main">
       <h2 id="practice-posts-title" class="practice-detail-heading">Bài viết</h2>
       <div class="practice-detail-posts">
-        @foreach ($posts as $post)
+        @forelse ($posts as $post)
           <x-cards.blog-card
-            :image="asset('assets/images/'.$post['image'])"
-            :image-alt="$post['title']"
-            :title="$post['title']"
-            :description="$post['description']"
-            :date="$post['date']"
-            :href="$post['href'] ?? null"
+            :image="asset($post->image ?: 'assets/images/Image-3.png')"
+            :image-alt="$post->image_alt ?? $post->title"
+            :title="$post->title"
+            :description="$post->excerpt"
+            :date="$post->published_at"
           />
-        @endforeach
+        @empty
+          <p>Bài viết đang được cập nhật.</p>
+        @endforelse
       </div>
 
       {{-- Section: Pagination --}}
-      <x-navigation.pagination :current-page="1" :last-page="12" />
+      <x-navigation.pagination
+        :current-page="$posts->currentPage()"
+        :last-page="$posts->lastPage()"
+        :page-urls="$posts->getUrlRange(1, $posts->lastPage())"
+      />
     </div>
 
     {{-- Section: Sidebar --}}

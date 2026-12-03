@@ -2,9 +2,14 @@
 <section class="sidebar-panel" aria-labelledby="sidebar-latest-title">
   <h2 id="sidebar-latest-title" class="sidebar-heading">Bài viết mới nhất</h2>
   <div class="sidebar-latest-posts">
-    @foreach ($posts ?? [] as $post)
+    @forelse ($posts ?? [] as $post)
+      @php
+        $isDatabasePost = $post instanceof \App\Models\Post;
+        $image = $isDatabasePost ? ($post->image ?: 'assets/images/Image-3.png') : 'assets/images/'.$post['image'];
+        $date = $isDatabasePost ? $post->published_at : $post['date'];
+      @endphp
       <article class="sidebar-post">
-        <img src="{{ asset('assets/images/'.$post['image']) }}" alt="" width="60" height="60" loading="lazy">
+        <img src="{{ asset($image) }}" alt="" width="60" height="60" loading="lazy">
         <div>
           <h3>
             @if (!empty($post['href']))
@@ -13,9 +18,11 @@
               {{ $post['title'] }}
             @endif
           </h3>
-          <time datetime="{{ $post['date'] }}">{{ \Illuminate\Support\Carbon::parse($post['date'])->format('d/m/Y') }}</time>
+          <time datetime="{{ \Illuminate\Support\Carbon::parse($date)->format('Y-m-d') }}">{{ \Illuminate\Support\Carbon::parse($date)->format('d/m/Y') }}</time>
         </div>
       </article>
-    @endforeach
+    @empty
+      <p>Bài viết đang được cập nhật.</p>
+    @endforelse
   </div>
 </section>

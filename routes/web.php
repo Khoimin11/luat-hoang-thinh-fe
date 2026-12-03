@@ -10,7 +10,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::view('/gioi-thieu', 'pages.about')->name('about');
 
-Route::view('/linh-vuc-hoat-dong', 'pages.practice-areas')->name('practice-areas');
+Route::get('/linh-vuc-hoat-dong', [PracticeAreaController::class, 'index'])->name('practice-areas');
 
 Route::get('/linh-vuc-hoat-dong/{slug}', [PracticeAreaController::class, 'show'])->name('practice-areas.show');
 

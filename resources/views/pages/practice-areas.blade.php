@@ -14,7 +14,7 @@
   <section class="practice-areas-section" aria-label="Các lĩnh vực tư vấn và dịch vụ pháp lý">
     <p class="practice-areas-intro">Khám phá {{ $practiceAreas->count() }} lĩnh vực tư vấn và dịch vụ pháp lý của Hoàng Thịnh Luật dành cho cá nhân và doanh nghiệp.</p>
     <div class="practice-areas-grid">
-      @foreach ($practiceAreas as $area)
+      @forelse ($practiceAreas as $area)
         <x-cards.practice-area-card
           :href="route('practice-areas.show', $area->slug)"
           :image="asset($area->image)"
@@ -22,7 +22,9 @@
           :title="$area->name"
           :description="$area->description"
         />
-      @endforeach
+      @empty
+        <p>Thông tin lĩnh vực đang được cập nhật.</p>
+      @endforelse
     </div>
   </section>
 
