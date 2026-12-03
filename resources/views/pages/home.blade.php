@@ -113,6 +113,7 @@
             :title="$post->title"
             :description="$post->excerpt"
             :date="$post->published_at"
+            :href="route('article-detail', $post->slug)"
           />
         @empty
           <p>Bài viết đang được cập nhật.</p>

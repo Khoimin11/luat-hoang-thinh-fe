@@ -17,7 +17,8 @@ Route::get('/linh-vuc-hoat-dong/{slug}', [PracticeAreaController::class, 'show']
 Route::get('/tin-tuc-va-kien-thuc-phap-luat', [NewsController::class, 'show'])->name('news');
 Route::get('/tin-tuc-va-kien-thuc-phap-luat/{slug}', [NewsController::class, 'show'])->name('news.category');
 
-Route::get('/bai-viet-chi-tiet', [ArticleController::class, 'show'])->name('article-detail');
+Route::get('/bai-viet/{slug}', [ArticleController::class, 'show'])->name('article-detail');
+Route::redirect('/bai-viet-chi-tiet', '/tin-tuc-va-kien-thuc-phap-luat');
 
 Route::view('/doi-ngu-luat-su', 'pages.team')->name('team');
 

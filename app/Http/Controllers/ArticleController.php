@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Post;
+use App\Models\PracticeArea;
 use DOMDocument;
 use DOMElement;
 use DOMXPath;
@@ -10,15 +12,47 @@ use Illuminate\Support\Str;
 
 class ArticleController extends Controller
 {
-    public function show(): View
+    public function show(string $slug): View
     {
-        return view('pages.article-detail', [
-            'prepareContent' => $this->prepareContent(...),
-        ]);
+        $post = Post::published()->with('category')->where('slug', $slug)->firstOrFail();
+        $article = $this->prepareContent($post->content ?? '');
+        $content = $article['content'];
+        $toc = $article['toc'];
+
+        $practiceAreas = PracticeArea::where('is_active', true)
+            ->whereHas('group', fn ($query) => $query->where('is_active', true))
+            ->orderBy('sort_order')->orderBy('id')->get();
+        $area = $post->practiceAreas()->where('is_active', true)
+            ->whereHas('group', fn ($query) => $query->where('is_active', true))
+            ->orderBy('sort_order')->orderBy('practice_areas.id')->first();
+
+        $breadcrumbs = [['label' => 'Trang chủ', 'url' => route('home')]];
+        if ($area) {
+            $breadcrumbs[] = ['label' => 'Lĩnh vực hoạt động', 'url' => route('practice-areas')];
+            $breadcrumbs[] = ['label' => $area->menu_label ?: $area->name, 'url' => route('practice-areas.show', $area->slug)];
+        } else {
+            $breadcrumbs[] = ['label' => 'Kiến thức pháp lý', 'url' => route('news')];
+            $breadcrumbs[] = ['label' => $post->category->name, 'url' => route('news.category', $post->category->slug)];
+        }
+        $breadcrumbs[] = ['label' => $post->title];
+
+        $latestPosts = Post::published()->where('id', '!=', $post->id)
+            ->latest('published_at')->orderByDesc('id')->take(5)->get();
+        $relatedPosts = Post::published()->where('id', '!=', $post->id)
+            ->where('post_category_id', $post->post_category_id)
+            ->latest('published_at')->orderByDesc('id')->take(4)->get();
+
+        return view('pages.article-detail', compact(
+            'post', 'content', 'toc', 'practiceAreas', 'breadcrumbs', 'latestPosts', 'relatedPosts'
+        ));
     }
 
     private function prepareContent(string $html): array
     {
+        if (trim($html) === '') {
+            return ['content' => '', 'toc' => []];
+        }
+
         $document = new DOMDocument;
         $previous = libxml_use_internal_errors(true);
 
