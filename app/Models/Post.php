@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Post extends Model
@@ -21,7 +20,11 @@ class Post extends Model
     {
         return $query->where('status', 'published')
             ->where('published_at', '<=', now())
-            ->whereHas('category', fn ($query) => $query->where('is_active', true));
+            ->where(function (Builder $query) {
+                $query->whereHas('category', fn ($query) => $query->where('is_active', true))
+                    ->orWhereHas('practiceArea', fn ($query) => $query->where('is_active', true)
+                        ->whereHas('group', fn ($query) => $query->where('is_active', true)));
+            });
     }
 
     public function category(): BelongsTo
@@ -29,8 +32,8 @@ class Post extends Model
         return $this->belongsTo(NewsCategory::class, 'news_category_id');
     }
 
-    public function practiceAreas(): BelongsToMany
+    public function practiceArea(): BelongsTo
     {
-        return $this->belongsToMany(PracticeArea::class);
+        return $this->belongsTo(PracticeArea::class);
     }
 }

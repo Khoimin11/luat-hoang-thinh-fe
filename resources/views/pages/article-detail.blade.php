@@ -87,7 +87,11 @@
         {{-- Section: ArticleSidebar --}}
         <aside class="article-sidebar" aria-label="Bài viết mới nhất và dịch vụ luật">
           @include('partials.sidebar.latest-posts', ['posts' => $latestPosts])
-          @include('partials.sidebar.services')
+          @if ($isPractice)
+            @include('partials.sidebar.services')
+          @else
+            @include('partials.sidebar.categories')
+          @endif
           @include('partials.sidebar.consultation')
         </aside>
       </div>
@@ -99,7 +103,7 @@
     <div class="home-news-container">
       <div class="home-news-header">
         <h2 id="article-related-title">Bài viết liên quan <img src="{{ asset('assets/icons/2970777 1.svg') }}" alt="" width="32" height="32" loading="lazy"></h2>
-        <x-buttons.view-more-button :href="route('news')" />
+        <x-buttons.view-more-button :href="$listUrl" />
       </div>
       <div class="article-related-carousel">
         <div class="home-news-grid">
@@ -115,7 +119,7 @@
           @empty
             <p>Chưa có bài viết liên quan.</p>
           @endforelse
-          <x-buttons.view-more-button class="cards-view-more" :href="route('news')" />
+          <x-buttons.view-more-button class="cards-view-more" :href="$listUrl" />
         </div>
         {{-- Nút chuyển slide: chỉ dựng giao diện, chưa gắn chức năng. --}}
         <button class="article-related-arrow article-related-prev" type="button" aria-label="Bài viết trước" disabled>

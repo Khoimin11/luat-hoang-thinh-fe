@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use App\Models\NewsCategory;
 use App\Models\PracticeArea;
 use DOMDocument;
 use DOMElement;
@@ -14,36 +15,45 @@ class ArticleController extends Controller
 {
     public function show(string $slug): View
     {
-        $post = Post::published()->with('category')->where('slug', $slug)->firstOrFail();
+        $post = Post::published()->with(['category', 'practiceArea'])->where('slug', $slug)->firstOrFail();
+        $isPractice = $post->practice_area_id !== null;
         $article = $this->prepareContent($post->content ?? '');
         $content = $article['content'];
         $toc = $article['toc'];
 
-        $practiceAreas = PracticeArea::where('is_active', true)
-            ->whereHas('group', fn ($query) => $query->where('is_active', true))
-            ->orderBy('sort_order')->orderBy('id')->get();
-        $area = $post->practiceAreas()->where('is_active', true)
-            ->whereHas('group', fn ($query) => $query->where('is_active', true))
-            ->orderBy('sort_order')->orderBy('practice_areas.id')->first();
+        $practiceAreas = collect();
+        $newsCategories = collect();
 
         $breadcrumbs = [['label' => 'Trang chủ', 'url' => route('home')]];
-        if ($area) {
+        if ($isPractice) {
+            $area = $post->practiceArea;
+            $practiceAreas = PracticeArea::where('is_active', true)
+                ->whereHas('group', fn ($query) => $query->where('is_active', true))
+                ->orderBy('sort_order')->orderBy('id')->get();
             $breadcrumbs[] = ['label' => 'Lĩnh vực hoạt động', 'url' => route('practice-areas')];
             $breadcrumbs[] = ['label' => $area->menu_label ?: $area->name, 'url' => route('practice-areas.show', $area->slug)];
+            $parentColumn = 'practice_area_id';
+            $listUrl = route('practice-areas.show', $area->slug);
         } else {
+            $newsCategories = NewsCategory::where('is_active', true)
+                ->orderBy('sort_order')->orderBy('id')->get();
             $breadcrumbs[] = ['label' => 'Kiến thức pháp lý', 'url' => route('news')];
             $breadcrumbs[] = ['label' => $post->category->name, 'url' => route('news.category', $post->category->slug)];
+            $parentColumn = 'news_category_id';
+            $listUrl = route('news.category', $post->category->slug);
         }
         $breadcrumbs[] = ['label' => $post->title];
 
         $latestPosts = Post::published()->where('id', '!=', $post->id)
+            ->whereNotNull($parentColumn)
             ->latest('published_at')->orderByDesc('id')->take(5)->get();
         $relatedPosts = Post::published()->where('id', '!=', $post->id)
-            ->where('post_category_id', $post->post_category_id)
+            ->where($parentColumn, $post->getAttribute($parentColumn))
             ->latest('published_at')->orderByDesc('id')->take(4)->get();
 
         return view('pages.article-detail', compact(
-            'post', 'content', 'toc', 'practiceAreas', 'breadcrumbs', 'latestPosts', 'relatedPosts'
+            'post', 'content', 'toc', 'practiceAreas', 'newsCategories', 'breadcrumbs',
+            'latestPosts', 'relatedPosts', 'isPractice', 'listUrl'
         ));
     }
 

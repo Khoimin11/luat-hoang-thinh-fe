@@ -28,9 +28,10 @@ class PracticeAreaController extends Controller
             ->firstOrFail();
 
         $posts = $area->posts()->published()
-            ->latest('published_at')->orderByDesc('posts.id')->paginate(12);
+            ->latest('published_at')->orderByDesc('id')->paginate(12);
 
         $latestPosts = Post::published()
+            ->whereNotNull('practice_area_id')
             ->latest('published_at')->orderByDesc('id')->take(5)->get();
 
         return view('pages.practice-area-detail', compact('area', 'posts', 'latestPosts', 'practiceAreas'));
