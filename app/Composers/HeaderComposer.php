@@ -2,7 +2,7 @@
 
 namespace App\Composers;
 
-use App\Models\PostCategory;
+use App\Models\NewsCategory;
 use App\Models\PracticeAreaGroup;
 use Illuminate\View\View;
 
@@ -15,7 +15,7 @@ class HeaderComposer
             ->with(['areas' => fn ($query) => $query->where('is_active', true)->orderBy('sort_order')->orderBy('id')])
             ->orderBy('sort_order')->orderBy('id')->get();
 
-        $menuCategories = PostCategory::where('is_active', true)
+        $menuCategories = NewsCategory::where('is_active', true)
             ->orderBy('sort_order')->orderBy('id')->get();
 
         $view->with(compact('menuGroups', 'menuCategories'));

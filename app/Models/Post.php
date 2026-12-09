@@ -26,7 +26,7 @@ class Post extends Model
 
     public function category(): BelongsTo
     {
-        return $this->belongsTo(PostCategory::class, 'post_category_id');
+        return $this->belongsTo(NewsCategory::class, 'news_category_id');
     }
 
     public function practiceAreas(): BelongsToMany
