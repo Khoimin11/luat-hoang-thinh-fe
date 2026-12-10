@@ -10,9 +10,6 @@
     <link rel="icon" type="image/png" href="{{ asset('assets/images/logo-symbol.png') }}">
 
     <link rel="preload" href="{{ Vite::asset('public/assets/fonts/SVN-Poppins/SVN-Poppins-Medium.ttf') }}" as="font" type="font/ttf" crossorigin>
-    @if (request()->routeIs('home'))
-        <link rel="preload" href="{{ Vite::asset('public/assets/fonts/UTM Times/UTMTimesBold.ttf') }}" as="font" type="font/ttf" crossorigin>
-    @endif
     {{ Vite::fonts('bebas-neue') }}
     @php
         Vite::useScriptTagAttributes(['data-turbo-track' => 'reload']);
