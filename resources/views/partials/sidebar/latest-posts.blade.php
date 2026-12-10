@@ -7,7 +7,7 @@
         <img src="{{ asset($post->image ?: 'assets/images/Image-3.png') }}" alt="{{ $post->image_alt ?? '' }}" width="60" height="60" loading="lazy">
         <div>
           <h3>
-            <a href="{{ route('article-detail', $post->slug) }}">{{ $post->title }}</a>
+            <a href="{{ route('post-detail', $post->slug) }}">{{ $post->title }}</a>
           </h3>
           <time datetime="{{ $post->published_at->format('Y-m-d') }}">{{ $post->published_at->format('d/m/Y') }}</time>
         </div>

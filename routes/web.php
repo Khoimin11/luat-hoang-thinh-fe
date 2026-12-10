@@ -3,9 +3,9 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PracticeAreaController;
 use App\Http\Controllers\NewsController;
-use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\PostController;
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\TeamController;
+use App\Http\Controllers\LawyerController;
 
 // Trang chủ và giới thiệu
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -20,10 +20,10 @@ Route::get('/linh-vuc-hoat-dong/{slug}', [PracticeAreaController::class, 'show']
 Route::get('/kien-thuc-phap-ly', [NewsController::class, 'show'])->name('news');
 Route::get('/kien-thuc-phap-ly/{slug}', [NewsController::class, 'show'])->name('news.category');
 
-Route::get('/bai-viet/{slug}', [ArticleController::class, 'show'])->name('article-detail');
+Route::get('/bai-viet/{slug}', [PostController::class, 'show'])->name('post-detail');
 
 // Đội ngũ luật sư
-Route::get('/doi-ngu-luat-su', [TeamController::class, 'index'])->name('team');
+Route::get('/doi-ngu-luat-su', [LawyerController::class, 'index'])->name('team');
 
 // Liên hệ
 Route::view('/lien-he', 'pages.contact')->name('contact');

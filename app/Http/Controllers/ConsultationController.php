@@ -12,7 +12,7 @@ class ConsultationController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'min:2', 'max:100'],
-            'phone' => ['required', 'string', 'regex:/^\+?[0-9]{9,15}$/'],
+            'phone' => ['required', 'string', 'regex:/^0[0-9]{9}$/'],
             'email' => ['required', 'string', 'email', 'max:255'],
             'service' => ['required', 'string', 'max:150'],
             'message' => ['required', 'string', 'min:10', 'max:2000'],
@@ -20,7 +20,7 @@ class ConsultationController extends Controller
             'required' => ':attribute là bắt buộc.',
             'string' => ':attribute phải là chuỗi ký tự.',
             'email.email' => 'Email không đúng định dạng.',
-            'phone.regex' => 'Số điện thoại phải gồm 9–15 chữ số, có thể bắt đầu bằng dấu +.',
+            'phone.regex' => 'Số điện thoại phải gồm 10 chữ số, bắt đầu bằng số 0.',
             'min' => ':attribute phải có ít nhất :min ký tự.',
             'max' => ':attribute không được vượt quá :max ký tự.',
         ], [

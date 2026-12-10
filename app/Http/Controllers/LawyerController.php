@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Lawyer;
 use Illuminate\View\View;
 
-class TeamController extends Controller
+class LawyerController extends Controller
 {
     public function index(): View
     {

@@ -114,7 +114,7 @@
               :title="$relatedPost->title"
               :description="$relatedPost->excerpt"
               :date="$relatedPost->published_at"
-              :href="route('article-detail', $relatedPost->slug)"
+              :href="route('post-detail', $relatedPost->slug)"
             />
           @empty
             <p>Chưa có bài viết liên quan.</p>

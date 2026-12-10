@@ -11,7 +11,7 @@ use DOMXPath;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 
-class ArticleController extends Controller
+class PostController extends Controller
 {
     public function show(string $slug): View
     {
@@ -51,7 +51,7 @@ class ArticleController extends Controller
             ->where($parentColumn, $post->getAttribute($parentColumn))
             ->latest('published_at')->orderByDesc('id')->take(4)->get();
 
-        return view('pages.article-detail', compact(
+        return view('pages.post-detail', compact(
             'post', 'content', 'toc', 'practiceAreas', 'newsCategories', 'breadcrumbs',
             'latestPosts', 'relatedPosts', 'isPractice', 'listUrl'
         ));
