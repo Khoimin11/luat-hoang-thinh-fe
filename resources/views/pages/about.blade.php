@@ -21,13 +21,13 @@
           <p>Với phương pháp làm việc chuyên nghiệp, am hiểu pháp luật và thực tiễn, chúng tôi mang đến các giải pháp pháp lý khả thi, an toàn và hiệu quả, góp phần bảo vệ quyền và lợi ích hợp pháp của khách hàng, cũng như đóng góp vào sự thượng tôn pháp luật và phát triển bền vững của xã hội.</p>
         </div>
         <div class="about-gallery">
-          <img src="{{ asset('assets/images/bf15882e7c8fc4f93b1e2405a79f6ce300e132e1.png') }}" alt="Buổi làm việc và trao đổi hồ sơ pháp lý" loading="lazy" width="1280" height="720">
-          <img src="{{ asset('assets/images/eca8835b5e7f02268b4d8071dc0076c6884f5d26.png') }}" alt="Luật sư làm việc tại văn phòng" loading="lazy" width="1280" height="720">
-          <img src="{{ asset('assets/images/079bef4d8dea30a5cf94cefa02655ea0b58df258.png') }}" alt="Trao đổi và tư vấn tại văn phòng Hoàng Thịnh Luật" loading="lazy" width="1536" height="1024">
+          <img src="{{ asset('assets/images/about-client-meeting.png') }}" alt="Buổi làm việc và trao đổi hồ sơ pháp lý" loading="lazy" width="1280" height="720">
+          <img src="{{ asset('assets/images/about-lawyer-at-desk.png') }}" alt="Luật sư làm việc tại văn phòng" loading="lazy" width="1280" height="720">
+          <img src="{{ asset('assets/images/about-office-consultation.png') }}" alt="Trao đổi và tư vấn tại văn phòng Hoàng Thịnh Luật" loading="lazy" width="1536" height="1024">
         </div>
       </div>
       <figure class="about-director">
-        <img src="{{ asset('assets/images/73508e5cb8f084868252a4c447e44321946ab5dc.png') }}" alt="Luật sư Phan Minh Hoàng tại văn phòng" width="520" height="527" loading="lazy">
+        <img src="{{ asset('assets/images/about-director-portrait.png') }}" alt="Luật sư Phan Minh Hoàng tại văn phòng" width="520" height="527" loading="lazy">
         <figcaption class="sr-only">Luật sư Phan Minh Hoàng, Giám đốc Hoàng Thịnh Luật</figcaption>
       </figure>
     </div>
@@ -35,7 +35,7 @@
 
   <section id="gia-tri" class="about-values" aria-labelledby="values-title">
     <div class="about-values-background" aria-hidden="true">
-      <img src="{{ asset('assets/images/c1b1d3e538ec3a68a416d6eaeae27607f5003156.png') }}" alt="" loading="lazy" width="1920" height="499">
+      <img src="{{ asset('assets/images/about-values-background.png') }}" alt="" loading="lazy" width="1920" height="499">
     </div>
     <div class="about-container">
       <div class="about-mission">
@@ -53,9 +53,9 @@
       </div>
       <div class="about-value-grid" data-value-props-carousel data-autoplay="4000" data-highlight-active role="region" aria-label="Tầm nhìn, Sứ mệnh và Giá trị cốt lõi" aria-roledescription="carousel" tabindex="0">
         @foreach ([
-          ['96e7ca763f531ff08fdcbd200aee17ec4947a023.png', 'Tầm nhìn', 'Trở thành công ty luật hàng đầu tại Việt Nam, được khách hàng tin tưởng và lựa chọn trong các vấn đề pháp lý phức tạp, đồng hành cùng sự phát triển bền vững của khách hàng và xã hội.'],
-          ['2e9995587392e7c528a4aed51e58846b9d51d785.png', 'Sứ mệnh', 'Cung cấp dịch vụ pháp lý chuyên nghiệp, hiệu quả, góp phần bảo vệ quyền và lợi ích hợp pháp của khách hàng, thúc đẩy công bằng và thượng tôn pháp luật.'],
-          ['9bd1e8d5d72f2d664274e8093cfe27a57fc5faa4.png', 'Giá trị cốt lõi', null],
+          ['about-vision-icon.png', 'Tầm nhìn', 'Trở thành công ty luật hàng đầu tại Việt Nam, được khách hàng tin tưởng và lựa chọn trong các vấn đề pháp lý phức tạp, đồng hành cùng sự phát triển bền vững của khách hàng và xã hội.'],
+          ['about-mission-icon.png', 'Sứ mệnh', 'Cung cấp dịch vụ pháp lý chuyên nghiệp, hiệu quả, góp phần bảo vệ quyền và lợi ích hợp pháp của khách hàng, thúc đẩy công bằng và thượng tôn pháp luật.'],
+          ['about-core-values-icon.png', 'Giá trị cốt lõi', null],
         ] as [$icon, $title, $description])
           <article class="about-value-card">
             <img src="{{ asset('assets/images/'.$icon) }}" alt="" loading="lazy" width="1024" height="1024">
@@ -110,7 +110,7 @@
         @endforeach
       </div>
     </div>
-    <div class="about-commitment-image"><img src="{{ asset('assets/images/dbd489a228abca26bbe14e84780504a830e29b14.png') }}" alt="Đội ngũ chuyên viên pháp lý" loading="lazy" width="1122" height="1402"></div>
+    <div class="about-commitment-image"><img src="{{ asset('assets/images/about-commitment-team.png') }}" alt="Đội ngũ chuyên viên pháp lý" loading="lazy" width="1122" height="1402"></div>
   </section>
 
   {{-- <section id="doi-ngu" class="about-team about-section" aria-labelledby="team-title">

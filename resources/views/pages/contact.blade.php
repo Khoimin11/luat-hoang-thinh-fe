@@ -70,7 +70,7 @@
         <h2 id="contact-message-title">Gửi yêu cầu tư vấn</h2>
         <p>Vui lòng điền đầy đủ thông tin bên phải, chúng tôi sẽ liên hệ lại trong thời gian sớm nhất.</p>
       </div>
-      <img class="contact-message-portrait" src="{{ asset('assets/images/94dd2de76160785f126a286fb2f1b3a3b1a1b5bb.png') }}" alt="Đội ngũ luật sư Hoàng Thịnh Luật" width="1181" height="1332" loading="lazy">
+      <img class="contact-message-portrait" src="{{ asset('assets/images/contact-consultation-team.png') }}" alt="Đội ngũ luật sư Hoàng Thịnh Luật" width="1181" height="1332" loading="lazy">
     </div>
 
     <x-forms.consultation-form variant="light" />

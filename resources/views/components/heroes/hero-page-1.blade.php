@@ -1,6 +1,6 @@
 @props([
   'title',
-  'image' => asset('assets/images/5367853b7c3df6fd8b4ff25acce6c36f968c8e4c.jpg'),
+  'image' => asset('assets/images/hero-default.jpg'),
   'breadcrumbs' => null,
   'headingId' => 'hero-page-1-title',
 ])

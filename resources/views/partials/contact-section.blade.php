@@ -1,4 +1,4 @@
-<section id="tu-van" class="about-contact about-section" aria-labelledby="consultation-title" style="--about-background: url('{{ asset('assets/images/1ca7412d0c1d388b0022a8bfb47061a5fa88178b.png') }}')">
+<section id="tu-van" class="about-contact about-section" aria-labelledby="consultation-title" style="--about-background: url('{{ asset('assets/images/consultation-background.png') }}')">
   <div class="about-contact-grid">
     <div class="about-contact-company">
       <img class="about-contact-logo" src="{{ asset('assets/images/Frame 2147239243.png') }}" alt="" width="120" height="120" loading="lazy">
