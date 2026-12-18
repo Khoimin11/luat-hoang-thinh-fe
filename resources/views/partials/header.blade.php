@@ -1,28 +1,28 @@
 <header id="site-header" class="site-header" data-turbo-permanent>
     <div class="header-container">
-        <a class="site-brand header-brand" href="{{ url('/') }}" aria-label="Hoàng Thịnh Luật — Trang chủ">
+        <a class="site-brand header-brand" href="{{ localized_route('home') }}" aria-label="Hoàng Thịnh Luật — Trang chủ">
             <img class="header-logo-symbol" src="{{ asset('assets/images/logo-symbol.png') }}" width="64" height="64" alt="">
             <img class="header-logo-wordmark" src="{{ asset('assets/images/logo-wordmark.png') }}" width="260" height="38" alt="Hoàng Thịnh Luật — Law toward perfection">
         </a>
         <div class="header-right">
             <nav id="main-navigation" class="header-navigation" aria-label="Điều hướng chính">
-                <a class="header-link {{ request()->is('/') ? 'is-active' : '' }}" href="{{ url('/') }}" @if(request()->is('/')) aria-current="page" @endif>Trang chủ</a>
-                <a class="header-link {{ request()->routeIs('about') ? 'is-active' : '' }}" href="{{ route('about') }}" @if(request()->routeIs('about')) aria-current="page" @endif>Giới thiệu</a>
+                <a class="header-link {{ request()->routeIs('home', 'en.home') ? 'is-active' : '' }}" href="{{ localized_route('home') }}" @if(request()->routeIs('home', 'en.home')) aria-current="page" @endif>Trang chủ</a>
+                <a class="header-link {{ request()->routeIs('about', 'en.about') ? 'is-active' : '' }}" href="{{ localized_route('about') }}" @if(request()->routeIs('about', 'en.about')) aria-current="page" @endif>Giới thiệu</a>
                 <div class="header-practice" data-practice-dropdown>
-                    <a id="practice-menu-link" class="header-link {{ request()->routeIs('practice-areas', 'practice-areas.*') ? 'is-active' : '' }}" href="{{ route('practice-areas') }}" @if(request()->routeIs('practice-areas', 'practice-areas.*')) aria-current="page" @endif>Lĩnh vực hoạt động</a>
+                    <a id="practice-menu-link" class="header-link {{ request()->routeIs('practice-areas', 'practice-areas.*', 'en.practice-areas', 'en.practice-areas.*') ? 'is-active' : '' }}" href="{{ localized_route('practice-areas') }}" @if(request()->routeIs('practice-areas', 'practice-areas.*', 'en.practice-areas', 'en.practice-areas.*')) aria-current="page" @endif>Lĩnh vực hoạt động</a>
                     <button id="practice-menu-trigger" class="header-practice-toggle header-link-dropdown" type="button" aria-label="Mở danh sách lĩnh vực hoạt động" aria-expanded="false" aria-controls="practice-menu" data-practice-trigger><img src="{{ asset('assets/icons/Icon.svg') }}" width="12" height="12" alt=""></button>
                     @include('partials.menu-dropdown')
                 </div>
                 <div class="header-knowledge" data-header-dropdown>
-                    <a class="header-link {{ request()->routeIs('news', 'news.*') ? 'is-active' : '' }}" href="{{ route('news') }}" @if(request()->routeIs('news', 'news.*')) aria-current="page" @endif>Kiến thức pháp lý</a>
+                    <a class="header-link {{ request()->routeIs('news', 'news.*', 'en.news', 'en.news.*') ? 'is-active' : '' }}" href="{{ localized_route('news') }}" @if(request()->routeIs('news', 'news.*', 'en.news', 'en.news.*')) aria-current="page" @endif>Kiến thức pháp lý</a>
                     <button class="header-knowledge-toggle header-link-dropdown" type="button" aria-label="Mở danh mục kiến thức pháp lý" aria-expanded="false" aria-controls="knowledge-menu" data-header-dropdown-trigger><img src="{{ asset('assets/icons/Icon.svg') }}" width="12" height="12" alt=""></button>
                     <div id="knowledge-menu" class="header-knowledge-panel" data-header-dropdown-panel hidden>
                         @foreach ($menuCategories as $newsCategory)
-                            <a class="header-knowledge-item" href="{{ route('news.category', $newsCategory->slug) }}">{{ $newsCategory->name }}</a>
+                            <a class="header-knowledge-item" href="{{ localized_route('news.category', ['slug' => $newsCategory->slug]) }}">{{ $newsCategory->name }}</a>
                         @endforeach
                     </div>
                 </div>
-                <a class="header-link {{ request()->routeIs('contact') ? 'is-active' : '' }}" href="{{ route('contact') }}" @if(request()->routeIs('contact')) aria-current="page" @endif>Liên hệ</a>
+                <a class="header-link {{ request()->routeIs('contact', 'en.contact') ? 'is-active' : '' }}" href="{{ localized_route('contact') }}" @if(request()->routeIs('contact', 'en.contact')) aria-current="page" @endif>Liên hệ</a>
             </nav>
             <div class="header-actions">
                 <a class="header-hotline" href="" aria-label="Tư vấn miễn phí: 0913 849 072">

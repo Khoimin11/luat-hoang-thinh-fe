@@ -5,7 +5,7 @@
         <h2 id="practice-group-{{ $loop->index }}">{{ $group->name }}</h2>
         <ul>
           @foreach ($group->areas as $item)
-            <li><a class="header-practice-item" href="{{ route('practice-areas.show', $item->slug) }}">{{ $item->menu_label ?: $item->name }}</a></li>
+            <li><a class="header-practice-item" href="{{ localized_route('practice-areas.show', ['slug' => $item->slug]) }}">{{ $item->menu_label ?: $item->name }}</a></li>
           @endforeach
         </ul>
       </section>

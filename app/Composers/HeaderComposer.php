@@ -10,12 +10,12 @@ class HeaderComposer
 {
     public function compose(View $view): void
     {
-        $menuGroups = PracticeAreaGroup::where('is_active', true)
+        $menuGroups = PracticeAreaGroup::where('lang', app()->getLocale())->where('is_active', true)
             ->whereHas('areas', fn ($query) => $query->where('is_active', true))
             ->with(['areas' => fn ($query) => $query->where('is_active', true)->orderBy('sort_order')->orderBy('id')])
             ->orderBy('sort_order')->orderBy('id')->get();
 
-        $menuCategories = NewsCategory::where('is_active', true)
+        $menuCategories = NewsCategory::where('lang', app()->getLocale())->where('is_active', true)
             ->orderBy('sort_order')->orderBy('id')->get();
 
         $view->with(compact('menuGroups', 'menuCategories'));
