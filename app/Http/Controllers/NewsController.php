@@ -10,10 +10,10 @@ class NewsController extends Controller
 {
     public function show(?string $slug = null): View
     {
-        $newsCategories = NewsCategory::where('is_active', true)
+        $newsCategories = NewsCategory::where('lang', app()->getLocale())->where('is_active', true)
             ->orderBy('sort_order')->orderBy('id')->get();
         $category = $slug
-            ? NewsCategory::where('is_active', true)->where('slug', $slug)->firstOrFail()
+            ? NewsCategory::where('lang', app()->getLocale())->where('is_active', true)->where('slug', $slug)->firstOrFail()
             : null;
 
         $posts = Post::published()
@@ -24,8 +24,8 @@ class NewsController extends Controller
             ->whereNotNull('news_category_id')
             ->latest('published_at')->orderByDesc('id')->take(5)->get();
         $breadcrumbs = [
-            ['label' => 'Trang chủ', 'url' => route('home')],
-            ['label' => 'Kiến thức pháp lý', 'url' => $category ? route('news') : null],
+            ['label' => 'Trang chủ', 'url' => localized_route('home')],
+            ['label' => 'Kiến thức pháp lý', 'url' => $category ? localized_route('news') : null],
         ];
         if ($category) {
             $breadcrumbs[] = ['label' => $category->name];

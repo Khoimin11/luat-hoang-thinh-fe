@@ -16,7 +16,7 @@
     <div class="practice-areas-grid">
       @forelse ($practiceAreas as $area)
         <x-cards.practice-area-card
-          :href="route('practice-areas.show', $area->slug)"
+          :href="localized_route('practice-areas.show', ['slug' => $area->slug])"
           :image="asset($area->image)"
           :icon="$area->icon ? asset($area->icon) : null"
           :title="$area->name"

@@ -9,8 +9,8 @@
     heading-id="practice-area-title"
     :image="asset($area->hero_image ?: 'assets/images/hero-img-practice-area-detail.png')"
     :breadcrumbs="[
-      ['label' => 'Trang chủ', 'url' => route('home')],
-      ['label' => 'Lĩnh vực hoạt động', 'url' => route('practice-areas')],
+      ['label' => 'Trang chủ', 'url' => localized_route('home')],
+      ['label' => 'Lĩnh vực hoạt động', 'url' => localized_route('practice-areas')],
       ['label' => $area->menu_label ?: $area->name],
     ]"
   />
@@ -28,7 +28,7 @@
             :title="$post->title"
             :description="$post->excerpt"
             :date="$post->published_at"
-            :href="route('post-detail', $post->slug)"
+            :href="localized_route('post-detail', ['slug' => $post->slug])"
           />
         @empty
           <p>Bài viết đang được cập nhật.</p>
