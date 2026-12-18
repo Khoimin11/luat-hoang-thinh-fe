@@ -3,7 +3,7 @@
     <div class="footer-main">
         <div class="footer-grid">
             <div class="footer-company">
-                <a class="site-brand" href="{{ url('/') }}" aria-label="Hoàng Thịnh Luật — Trang chủ">
+                <a class="site-brand" href="{{ localized_route('home') }}" aria-label="Hoàng Thịnh Luật — Trang chủ">
                     <img class="footer-logo" src="{{ asset('assets/images/logo-symbol.png') }}" alt="" width="64" height="64" loading="lazy">
                     <img class="footer-logo-wordmark" src="{{ asset('assets/images/logo-wordmark.png') }}" alt="Hoàng Thịnh Luật" width="320" height="48" loading="lazy">
                 </a>
@@ -18,11 +18,11 @@
             <nav class="footer-column footer-quick-links" aria-labelledby="quick-links-title">
                 <h2 id="quick-links-title" class="footer-heading">Liên kết nhanh</h2>
                 <ul class="footer-links">
-                    <li><a href="{{ url('/') }}">Trang chủ</a></li>
-                    <li><a href="{{ route('about') }}">Giới thiệu</a></li>
-                    <li><a href="{{ route('practice-areas') }}">Lĩnh vực hoạt động</a></li>
-                    <li><a href="{{ route('news') }}">Tin tức</a></li>
-                    <li><a href="{{ route('contact') }}">Liên hệ</a></li>
+                    <li><a href="{{ localized_route('home') }}">Trang chủ</a></li>
+                    <li><a href="{{ localized_route('about') }}">Giới thiệu</a></li>
+                    <li><a href="{{ localized_route('practice-areas') }}">Lĩnh vực hoạt động</a></li>
+                    <li><a href="{{ localized_route('news') }}">Tin tức</a></li>
+                    <li><a href="{{ localized_route('contact') }}">Liên hệ</a></li>
                 </ul>
             </nav>
             <nav class="footer-column footer-legal-links" aria-labelledby="legal-links-title">

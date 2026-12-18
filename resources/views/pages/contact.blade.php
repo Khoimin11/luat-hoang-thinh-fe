@@ -11,7 +11,7 @@
     heading-id="contact-title"
     :image="asset('assets/images/hero-img-contact.png')"
     :breadcrumbs="[
-      ['label' => 'Trang chủ', 'url' => route('home')],
+      ['label' => 'Trang chủ', 'url' => localized_route('home')],
       ['label' => 'Liên hệ'],
     ]"
   />
