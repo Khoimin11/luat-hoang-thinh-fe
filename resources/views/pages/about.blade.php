@@ -118,7 +118,7 @@
           <p class="about-eyebrow"><span>Nhân sự</span></p>
           <h2 id="team-title" class="about-heading">Đội ngũ chủ chốt <img src="{{ asset('assets/icons/2970777 1.svg') }}" alt="" width="32" height="32"></h2>
         </div>
-        <x-buttons.view-more-button :href="route('team')" />
+        <x-buttons.view-more-button :href="localized_route('team')" />
       </div>
       <div class="about-team-slider">
         <div class="about-team-viewport" tabindex="0" role="region" aria-label="Slider đội ngũ chủ chốt">

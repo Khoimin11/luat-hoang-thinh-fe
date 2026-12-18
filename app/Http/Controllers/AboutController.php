@@ -9,7 +9,7 @@ class AboutController extends Controller
 {
     public function index(): View
     {
-        $about = About::findOrFail(1);
+        $about = About::where('lang', app()->getLocale())->firstOrFail();
 
         return view('pages.about', compact('about'));
     }
