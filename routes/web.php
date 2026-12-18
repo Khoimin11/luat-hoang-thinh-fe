@@ -5,12 +5,14 @@ use App\Http\Controllers\PracticeAreaController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\AboutController;
 use App\Http\Controllers\LawyerController;
 
-// Trang chủ và giới thiệu
+// Trang chủ
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::view('/gioi-thieu', 'pages.about')->name('about');
+// Trang giới thiệu
+Route::get('/gioi-thieu', [AboutController::class, 'index'])->name('about');
 
 // Lĩnh vực hoạt động
 Route::get('/linh-vuc-hoat-dong', [PracticeAreaController::class, 'index'])->name('practice-areas');
