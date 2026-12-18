@@ -9,7 +9,7 @@ class LawyerController extends Controller
 {
     public function index(): View
     {
-        $lawyers = Lawyer::where('is_active', true)
+        $lawyers = Lawyer::where('lang', app()->getLocale())->where('is_active', true)
             ->orderBy('sort_order')->orderBy('id')->get();
 
         return view('pages.team', compact('lawyers'));

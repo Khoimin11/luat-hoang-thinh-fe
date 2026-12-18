@@ -10,7 +10,7 @@
     title="Đội ngũ luật sư"
     heading-id="team-title"
     :breadcrumbs="[
-      ['label' => 'Trang chủ', 'url' => route('home')],
+      ['label' => 'Trang chủ', 'url' => localized_route('home')],
       ['label' => 'Đội ngũ luật sư'],
     ]"
   />

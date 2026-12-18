@@ -24,23 +24,23 @@ class PostController extends Controller
         $practiceAreas = collect();
         $newsCategories = collect();
 
-        $breadcrumbs = [['label' => 'Trang chủ', 'url' => route('home')]];
+        $breadcrumbs = [['label' => 'Trang chủ', 'url' => localized_route('home')]];
         if ($isPractice) {
             $area = $post->practiceArea;
-            $practiceAreas = PracticeArea::where('is_active', true)
+            $practiceAreas = PracticeArea::where('lang', app()->getLocale())->where('is_active', true)
                 ->whereHas('group', fn ($query) => $query->where('is_active', true))
                 ->orderBy('sort_order')->orderBy('id')->get();
-            $breadcrumbs[] = ['label' => 'Lĩnh vực hoạt động', 'url' => route('practice-areas')];
-            $breadcrumbs[] = ['label' => $area->menu_label ?: $area->name, 'url' => route('practice-areas.show', $area->slug)];
+            $breadcrumbs[] = ['label' => 'Lĩnh vực hoạt động', 'url' => localized_route('practice-areas')];
+            $breadcrumbs[] = ['label' => $area->menu_label ?: $area->name, 'url' => localized_route('practice-areas.show', ['slug' => $area->slug])];
             $parentColumn = 'practice_area_id';
-            $listUrl = route('practice-areas.show', $area->slug);
+            $listUrl = localized_route('practice-areas.show', ['slug' => $area->slug]);
         } else {
-            $newsCategories = NewsCategory::where('is_active', true)
+            $newsCategories = NewsCategory::where('lang', app()->getLocale())->where('is_active', true)
                 ->orderBy('sort_order')->orderBy('id')->get();
-            $breadcrumbs[] = ['label' => 'Kiến thức pháp lý', 'url' => route('news')];
-            $breadcrumbs[] = ['label' => $post->category->name, 'url' => route('news.category', $post->category->slug)];
+            $breadcrumbs[] = ['label' => 'Kiến thức pháp lý', 'url' => localized_route('news')];
+            $breadcrumbs[] = ['label' => $post->category->name, 'url' => localized_route('news.category', ['slug' => $post->category->slug])];
             $parentColumn = 'news_category_id';
-            $listUrl = route('news.category', $post->category->slug);
+            $listUrl = localized_route('news.category', ['slug' => $post->category->slug]);
         }
         $breadcrumbs[] = ['label' => $post->title];
 

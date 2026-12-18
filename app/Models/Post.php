@@ -18,7 +18,8 @@ class Post extends Model
 
     public function scopePublished(Builder $query): Builder
     {
-        return $query->where('status', 'published')
+        return $query->where('lang', app()->getLocale())
+            ->where('status', 'published')
             ->where('published_at', '<=', now())
             ->where(function (Builder $query) {
                 $query->whereHas('category', fn ($query) => $query->where('is_active', true))
