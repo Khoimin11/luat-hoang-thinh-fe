@@ -104,8 +104,8 @@ function initPage() {
     const cleanup = initTeamSlider(slider);
     if (cleanup) sliderCleanups.push(cleanup);
   });
-  main.querySelectorAll('[data-value-props-carousel]').forEach((track) => {
-    const cleanup = initValuePropsCarousel(track, { autoplay: Number(track.dataset.autoplay) || 0 });
+  main.querySelectorAll('[data-value-props-carousel]').forEach((carousel) => {
+    const cleanup = initValuePropsCarousel(carousel);
     if (cleanup) sliderCleanups.push(cleanup);
   });
   main.querySelectorAll('[data-consultation-form]').forEach(initConsultationForm);

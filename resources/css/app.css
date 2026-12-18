@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+@import 'swiper/css' layer(components);
+@import 'swiper/css/pagination' layer(components);
 /* Chi tiết lĩnh vực */
 @layer components {
     /* Breadcrumb bài viết */
@@ -426,7 +428,9 @@
     .about-mission .about-eyebrow::before { height: 2px; margin-bottom: 16px; background: white; }
     .about-motto { @apply font-sans text-xl leading-6 font-bold text-white; }
     .about-mission-copy { @apply font-sans text-base leading-6 font-normal text-white; }
-    .about-value-grid { @apply mt-6 grid gap-4 md:mt-10 md:grid-cols-3; }
+    .about-value-carousel { @apply mt-6 md:mt-10; }
+    [data-value-props-carousel] > .swiper-pagination { display: none; }
+    .about-value-grid { @apply grid gap-4 md:grid-cols-3; }
     .about-value-card { @apply flex min-w-0 flex-col items-center gap-6 rounded-3xl bg-white p-6 text-center; }
     .about-value-card img { @apply mx-auto size-14 object-contain; }
     .about-value-card h3 { @apply font-jakarta text-2xl leading-8 font-bold text-brand-black; }
@@ -835,7 +839,7 @@
     .about-mission { grid-template-columns: 277px minmax(0, 1fr); gap: 0; min-height: 309px; padding: 0 64px 0 24px; }
     .about-mission-portrait { width: 277px; height: 309px; }
 
-    .about-value-grid { margin-top: 51px; }
+    .about-value-carousel { margin-top: 51px; }
     .about-mission-content { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: start; gap: 24px; padding: 0; }
     .about-mission-title, .about-mission-description { padding: 0; }
     .about-mission .about-heading { white-space: nowrap; }
@@ -903,7 +907,7 @@
 
 /* Tầm nhìn & Sứ mệnh: mobile */
 @media (max-width: 767px) {
-    .about-values { padding-bottom: 24px; }
+    .about-values { padding-bottom: 8px; }
     .about-values-background { top: 72px; }
     .about-mission { padding: 20px 16px; gap: 12px; border-radius: 16px; }
     .about-mission-title { gap: 6px; }
@@ -913,23 +917,17 @@
     .about-mission .about-heading { font-size: 20px; line-height: 28px; }
     .about-motto { font-size: 14px; line-height: 22px; font-weight: 600; }
     .about-mission-copy { font-size: 13px; line-height: 20px; }
-    .about-value-grid { margin-top: 16px; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc(100% - 56px); gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
-    .about-value-grid::-webkit-scrollbar { display: none; }
-    .about-value-card { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; align-content: start; gap: 12px; padding: 16px; border-radius: 16px; text-align: left; scroll-snap-align: center; }
-
-    .about-value-grid { padding-block: 12px; }
-    .about-value-grid.is-carousel-ready .about-value-card { opacity: .5; transform: translateY(6px) scale(.96); filter: saturate(.65); transition: transform 300ms ease, opacity 300ms ease, filter 300ms ease, box-shadow 300ms ease; }
-    .about-value-grid.is-carousel-ready .about-value-card.is-active { opacity: 1; transform: translateY(0) scale(1); filter: none; box-shadow: 0 6px 12px rgb(0 0 0 / 20%); }
+    .about-value-carousel { margin-top: 16px; padding: 12px 0 24px; --swiper-pagination-bullet-inactive-color: #fff; }
+    [data-value-props-carousel] > .swiper-pagination { display: block; height: 8px; line-height: 8px; }
+    .about-value-grid, .home-value-images-grid { display: flex; gap: 0; height: auto; align-items: stretch; }
+    .about-value-grid > .swiper-slide, .home-value-images-grid > .swiper-slide { height: auto; }
+    .about-value-card { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; align-content: start; gap: 12px; padding: 16px; border-radius: 16px; text-align: left; }
     .about-value-card img { width: 40px; height: 40px; }
     .about-value-card h3 { font-size: 20px; line-height: 28px; }
     .about-value-card p, .about-core-values { grid-column: 1 / -1; }
     .about-value-card p { font-size: 14px; line-height: 22px; }
     .about-core-values li { gap: 8px; }
     .about-core-values li > span { width: 18px; height: 18px; margin-top: 1px; }
-}
-
-@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
-    .about-value-grid.is-carousel-ready .about-value-card { transition: none; }
 }
 
 /* Cam kết: mobile */
@@ -1023,10 +1021,8 @@
 
 /* Trang chủ: mobile */
 @media (max-width: 767px) {
-    .home-value-images { padding: 20px 16px; }
-    .home-value-images-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(82%, 300px); gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
-    .home-value-images-grid::-webkit-scrollbar { display: none; }
-    .home-value-images-grid img { scroll-snap-align: center; }
+    .home-value-images { padding: 20px 16px 0; }
+    .home-value-images-carousel { padding-bottom: 24px; }
     .home-hero { height: auto; min-height: 380px; }
     .home-hero-container { width: calc(100% - 32px); height: auto; min-height: 380px; justify-content: center; padding: 24px 0; }
     .home-hero-copy { max-width: 440px; gap: 16px; text-align: center; }
@@ -1041,6 +1037,7 @@
     .home-hero-shade { background: linear-gradient(180deg, rgb(3 25 50 / 78%), rgb(3 25 50 / 88%)); }
 
     .home-practice, .home-news:not(.article-related) { padding: 32px 16px; }
+    .home-practice { padding-top: 16px; }
     .home-practice-header, .home-news:not(.article-related) .home-news-header { gap: 12px; align-items: center; }
     .home-practice-header h2, .home-news:not(.article-related) .home-news-header h2 { font-size: 24px; line-height: 32px; text-align: left; gap: 8px; }
     .home-practice-header h2 img, .home-news-header h2 img, .about-heading img { display: none; }

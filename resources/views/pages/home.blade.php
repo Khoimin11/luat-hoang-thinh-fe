@@ -13,10 +13,10 @@
   @endphp
   
   <section class="home-hero" aria-labelledby="home-hero-title" data-home-slider>
-    <div class="home-hero-viewport" role="region" aria-label="Ảnh giới thiệu Hoàng Thịnh Luật" aria-roledescription="carousel">
-      <div class="home-hero-track" data-home-track>
+    <div class="home-hero-viewport swiper" aria-hidden="true">
+      <div class="home-hero-track swiper-wrapper">
         @foreach ($slides as $image)
-          <div class="home-hero-slide" data-home-slide aria-hidden="{{ $loop->first ? 'false' : 'true' }}">
+          <div class="home-hero-slide swiper-slide">
             <img src="{{ asset($image) }}" alt="" width="1832" height="859" loading="{{ $loop->first ? 'eager' : 'lazy' }}" @if ($loop->first) fetchpriority="high" @endif>
           </div>
         @endforeach
@@ -41,14 +41,19 @@
 
   {{-- Section: ValuePropsImages --}}
   <section class="home-value-images" aria-label="Giá trị đồng hành của Hoàng Thịnh Luật">
-    <div class="home-value-images-grid" data-value-props-carousel data-sync-home-slider data-autoplay="5000" data-transition-duration="650">
+    <div class="home-value-images-carousel swiper" data-value-props-carousel role="region" aria-label="Giá trị đồng hành" aria-roledescription="carousel">
+      <div class="home-value-images-grid swiper-wrapper">
       @foreach ([
         ['value-props-1.png', 'Pháp lý chuyên sâu — Bảo vệ tối đa quyền và lợi ích hợp pháp của khách hàng'],
         ['value-props-2.png', 'Điểm tựa pháp lý tin cậy của khách hàng'],
         ['value-props-3.png', 'Đồng hành với khách hàng kiến tạo giá trị bền vững'],
       ] as [$image, $description])
-        <img src="{{ asset('assets/images/'.$image) }}" alt="{{ $description }}" width="1448" height="1086" loading="lazy">
+        <div class="swiper-slide">
+          <img src="{{ asset('assets/images/'.$image) }}" alt="{{ $description }}" width="1448" height="1086" loading="lazy">
+        </div>
       @endforeach
+      </div>
+      <div class="swiper-pagination"></div>
     </div>
   </section>
   {{-- Section: PracticeAreas --}}

@@ -51,13 +51,14 @@
           </div>
         </div>
       </div>
-      <div class="about-value-grid" data-value-props-carousel data-autoplay="4000" data-highlight-active role="region" aria-label="Tầm nhìn, Sứ mệnh và Giá trị cốt lõi" aria-roledescription="carousel" tabindex="0">
+      <div class="about-value-carousel swiper" data-value-props-carousel role="region" aria-label="Tầm nhìn, Sứ mệnh và Giá trị cốt lõi" aria-roledescription="carousel" tabindex="0">
+        <div class="about-value-grid swiper-wrapper">
         @foreach ([
           ['about-vision-icon.png', 'Tầm nhìn', 'Trở thành công ty luật hàng đầu tại Việt Nam, được khách hàng tin tưởng và lựa chọn trong các vấn đề pháp lý phức tạp, đồng hành cùng sự phát triển bền vững của khách hàng và xã hội.'],
           ['about-mission-icon.png', 'Sứ mệnh', 'Cung cấp dịch vụ pháp lý chuyên nghiệp, hiệu quả, góp phần bảo vệ quyền và lợi ích hợp pháp của khách hàng, thúc đẩy công bằng và thượng tôn pháp luật.'],
           ['about-core-values-icon.png', 'Giá trị cốt lõi', null],
         ] as [$icon, $title, $description])
-          <article class="about-value-card">
+          <article class="about-value-card swiper-slide">
             <img src="{{ asset('assets/images/'.$icon) }}" alt="" loading="lazy" width="1024" height="1024">
             <h3>{{ $title }}</h3>
             @if ($description)
@@ -76,6 +77,8 @@
             @endif
           </article>
         @endforeach
+        </div>
+        <div class="swiper-pagination"></div>
       </div>
     </div>
   </section>
