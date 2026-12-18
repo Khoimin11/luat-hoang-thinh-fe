@@ -7,7 +7,7 @@
 
 @php
   $breadcrumbs ??= [
-    ['label' => 'Trang chủ', 'url' => url('/')],
+    ['label' => 'Trang chủ', 'url' => localized_route('home')],
     ['label' => $title],
   ];
 @endphp

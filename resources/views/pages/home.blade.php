@@ -32,7 +32,7 @@
         </div>
         <p class="home-hero-description">Pháp lý chuyên sâu - Bảo vệ tối đa quyền và lợi ích của khách hàng</p>
         <div class="home-hero-actions">
-          <a class="home-hero-booking" href="{{ route('contact') }}#contact-message-title">Đặt lịch tư vấn</a>
+          <a class="home-hero-booking" href="{{ localized_route('contact') }}#contact-message-title">Đặt lịch tư vấn</a>
           <a class="home-hero-contact" href="tel:0913849072">Gọi ngay luật sư tư vấn: 0913.849.072</a>
         </div>
       </div>
@@ -64,13 +64,13 @@
           <p class="home-practice-eyebrow"><span>Dịch Vụ Pháp Lý</span></p>
           <h2 id="home-practice-title">Lĩnh vực hoạt động chính <img src="{{ asset('assets/icons/2970777 1.svg') }}" alt="" width="32" height="32" loading="lazy"></h2>
         </div>
-        <x-buttons.view-more-button :href="route('practice-areas')" />
+        <x-buttons.view-more-button :href="localized_route('practice-areas')" />
       </div>
       <div class="home-practice-layout">
         <div class="home-practice-grid">
           @forelse ($practiceAreas as $area)
             <x-cards.practice-area-card
-              :href="route('practice-areas.show', $area->slug)"
+              :href="localized_route('practice-areas.show', ['slug' => $area->slug])"
               :image="asset($area->image)"
               :icon="$area->icon ? asset($area->icon) : null"
               :title="$area->home_title ?? $area->name"
@@ -79,7 +79,7 @@
           @empty
             <p>Thông tin lĩnh vực đang được cập nhật.</p>
           @endforelse
-          <x-buttons.view-more-button class="cards-view-more" :href="route('practice-areas')" />
+          <x-buttons.view-more-button class="cards-view-more" :href="localized_route('practice-areas')" />
         </div>
         <aside class="home-practice-reasons" aria-labelledby="home-practice-reasons-title" style="--practice-background: url('{{ asset('assets/images/home-practice-reason-bg-img.png') }}')">
           <p class="home-practice-reasons-eyebrow">Vì sao chọn</p>
@@ -95,7 +95,7 @@
               <li><span aria-hidden="true"><img src="{{ asset('assets/icons/check.svg') }}" alt="" width="12" height="12" loading="lazy"></span>{{ $reason }}</li>
             @endforeach
           </ul>
-          <a class="home-practice-contact" href="{{ route('about') }}#tu-van">Liên hệ ngay <img src="{{ asset('assets/icons/arrow-right.svg') }}" alt="" width="16" height="16" loading="lazy"></a>
+          <a class="home-practice-contact" href="{{ localized_route('about') }}#tu-van">Liên hệ ngay <img src="{{ asset('assets/icons/arrow-right.svg') }}" alt="" width="16" height="16" loading="lazy"></a>
         </aside>
       </div>
     </div>
@@ -108,7 +108,7 @@
           <p class="home-news-eyebrow"><span>Tin tức & Bài viết</span></p>
           <h2 id="home-news-title">Cập nhật pháp luật, đồng hành cùng bạn <img src="{{ asset('assets/icons/2970777 1.svg') }}" alt="" width="32" height="32" loading="lazy"></h2>
         </div>
-        <x-buttons.view-more-button :href="route('news')" />
+        <x-buttons.view-more-button :href="localized_route('news')" />
       </div>
       <div class="home-news-grid">
         @forelse ($featuredPosts as $post)
@@ -118,12 +118,12 @@
             :title="$post->title"
             :description="$post->excerpt"
             :date="$post->published_at"
-            :href="route('post-detail', $post->slug)"
+            :href="localized_route('post-detail', ['slug' => $post->slug])"
           />
         @empty
           <p>Bài viết đang được cập nhật.</p>
         @endforelse
-        <x-buttons.view-more-button class="cards-view-more" :href="route('news')" />
+        <x-buttons.view-more-button class="cards-view-more" :href="localized_route('news')" />
       </div>
     </div>
   </section>

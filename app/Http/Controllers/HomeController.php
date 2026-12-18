@@ -10,7 +10,7 @@ class HomeController extends Controller
 {
     public function index(): View
     {
-        $practiceAreas = PracticeArea::where('is_active', true)
+        $practiceAreas = PracticeArea::where('lang', app()->getLocale())->where('is_active', true)
             ->whereHas('group', fn ($query) => $query->where('is_active', true))
             ->orderBy('sort_order')->orderBy('id')->get();
 
